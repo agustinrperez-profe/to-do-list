@@ -1,0 +1,35 @@
+{
+    "priorities": [
+        {
+            "value": "low",
+            "label": "Baja"
+        },
+        {
+            "value": "medium",
+            "label": "Media",
+            "selected": true
+        },
+        {
+            "value": "high",
+            "label": "Alta"
+        }
+    ],
+    "categories": [
+        {
+            "value": "work",
+            "label": "Trabajo"
+        },
+        {
+            "value": "personal",
+            "label": "Personal"
+        },
+        {
+            "value": "study",
+            "label": "Estudio"
+        },
+        {
+            "value": "health",
+            "label": "Salud"
+        }
+    ]
+}

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Organizador de Tareas</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-tasks"></i> Organizador de Tareas</h1>
+            <p>Gestiona tus tareas pendientes, <br>establece fechas, prioridades y mantén el control de tus actividades</p>
+        </header>
+
+        <div class="app-container">
+            <div class="task-form">
+                <h2 class="form-title"><i class="fas fa-plus-circle"></i> <span id="form-title-text">Agregar Nueva Tarea</span></h2>
+                <div class="form-group">
+                    <div class="input-group">
+                        <label for="task-title">Título de la tarea <span class="required">*</span></label>
+                        <input type="text" id="task-title" placeholder="Ej: Preparar presentación para reunión">
+                    </div>
+                    <div class="input-group">
+                        <label for="task-date">Fecha límite</label>
+                        <input type="date" id="task-date">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="input-group">
+                        <label for="task-description">Descripción</label>
+                        <textarea id="task-description" placeholder="Detalles de la tarea..."></textarea>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <div class="input-group">
+                        <label for="task-priority">Prioridad</label>
+                        <select id="task-priority"></select>
+                    </div>
+                    <div class="input-group">
+                        <label for="task-category">Categoría</label>
+                        <select id="task-category"></select>
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="save-task">
+                    <i class="fas fa-plus"></i> Agregar Tarea
+                </button>
+                <button class="btn btn-secondary" id="cancel-edit" style="display: none;">
+                    Cancelar Edición
+                </button>
+                
+                <div class="search-box">
+                    <input type="text" id="task-search" placeholder="Buscar tareas...">
+                    <i class="fas fa-search"></i>
+                </div>
+                
+                <div class="task-filters">
+                    <button class="filter-btn active" data-filter="all">Todas</button>
+                    <button class="filter-btn" data-filter="pending">Pendientes</button>
+                    <button class="filter-btn" data-filter="paused">En pausa</button>
+                    <button class="filter-btn" data-filter="completed">Completadas</button>
+                </div>
+                
+                <div class="task-stats">
+                    <div class="stat-card">
+                        <div class="stat-value" id="total-tasks">0</div>
+                        <div class="stat-label">Tareas Totales</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="pending-tasks">0</div>
+                        <div class="stat-label">Pendientes</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="paused-tasks">0</div>
+                        <div class="stat-label">En Pausa</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value" id="completed-tasks">0</div>
+                        <div class="stat-label">Completadas</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="tasks-container">
+                <div class="task-column">
+                    <div class="column-header">
+                        <h3 class="column-title"><i class="fas fa-list"></i> Pendientes <span class="task-count" id="pending-count">0</span></h3>
+                    </div>
+                    <div class="task-list" id="pending-tasks-list">
+                        <div class="empty-state">
+                            <i class="fas fa-check-circle"></i>
+                            <p>¡No hay tareas pendientes!</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="task-column">
+                    <div class="column-header">
+                        <h3 class="column-title"><i class="fas fa-pause-circle"></i> En Pausa <span class="task-count" id="paused-count">0</span></h3>
+                    </div>
+                    <div class="task-list" id="paused-tasks-list">
+                        <div class="empty-state">
+                            <i class="fas fa-coffee"></i>
+                            <p>No hay tareas en pausa</p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="task-column">
+                    <div class="column-header">
+                        <h3 class="column-title"><i class="fas fa-check-circle"></i> Completadas <span class="task-count" id="completed-count">0</span></h3>
+                    </div>
+                    <div class="task-list" id="completed-tasks-list">
+                        <div class="empty-state">
+                            <i class="fas fa-trophy"></i>
+                            <p>No hay tareas completadas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>Organizador de Tareas &copy; 2025 | CODEARP</p>
+        </footer>
+        
+    </div>
+
+    <script src="js/action.js"></script>
+</body>
+</html>
